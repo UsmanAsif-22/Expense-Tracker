@@ -1,0 +1,95 @@
+<!-- index.html — The webpage structure shown in the browser. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense Tracker</title>
+  <!-- Load our CSS stylesheet from the same public/ folder -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Personal Expense Tracker</h1>
+      <p class="subtitle">Simple HTML, CSS &amp; JS connected to Express + SQLite</p>
+    </header>
+
+    <!-- Summary Card: Displays total spending and number of saved expenses -->
+    <section class="summary-card" aria-label="Spending summary">
+      <div>
+        <span class="summary-label">Total Spent</span>
+        <strong id="total-amount" class="summary-value">$0.00</strong>
+      </div>
+      <div class="summary-right">
+        <span class="summary-label">Total Items</span>
+        <strong id="total-count" class="summary-count">0</strong>
+      </div>
+    </section>
+
+    <!-- Form Card: Collects a new expense and sends it to POST /api/expenses -->
+    <section class="card">
+      <h2>Add New Expense</h2>
+      <form id="expense-form" class="expense-form">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="e.g., Coffee, Bus ticket"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Amount ($)</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              step="0.01"
+              min="0.01"
+              placeholder="0.00"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Add Expense</button>
+      </form>
+
+      <!-- Area for feedback messages (errors or confirmations) -->
+      <p id="status-message" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Expense List Card: Filled dynamically by app.js after calling GET /api/expenses -->
+    <section class="card">
+      <h2>Saved Expenses</h2>
+      <p id="empty-state" class="empty-state">No expenses yet. Add your first one above!</p>
+      <ul id="expense-list" class="expense-list"></ul>
+    </section>
+  </main>
+
+  <!-- Load our JavaScript file at the end so the HTML elements above already exist -->
+  <script src="app.js"></script>
+</body>
+</html>
